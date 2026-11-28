@@ -58,9 +58,10 @@
   .imj-pin.approx { background: #64748b; } .imj-pin.approx::after { border-top-color: #64748b; }
   .imj-pin.sel { background: #d97706; z-index: 3; } .imj-pin.sel::after { border-top-color: #d97706; }
   .imj-me { width: 18px; height: 18px; border-radius: 50%; background: #3b82f6; border: 3px solid #fff; box-shadow: 0 0 0 7px rgba(59,130,246,.25); }
-  /* 탐색(임장 안 한) 단지 핀 — 네이비 라벨, 단지명 적힌 좌표에 '겹치게' 중앙 배치(꼬리 없음) */
-  .imj-cx { display: inline-flex; align-items: center; max-width: 170px; padding: 5px 10px; border-radius: 999px; background: #3E5676; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; box-shadow: 0 2px 7px rgba(0,0,0,.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-  .imj-cx:active { background: #334b6b; }
+  /* 탐색(임장 안 한) 단지 핀 — 정확한 좌표에 작은 점만(이름은 카카오 지도 글자 활용). 터치영역 28px, 점 13px. */
+  .imj-cx { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .imj-cx::before { content: ""; width: 13px; height: 13px; border-radius: 50%; background: #3E5676; border: 2.5px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); transition: transform .1s; }
+  .imj-cx:active::before { background: #334b6b; transform: scale(.88); }
   #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; font-size: 14px; color: #64748b; }
   .dark #boot { background: #0b1220; color: #94a3b8; }
 </style>
@@ -68,11 +69,11 @@
 <body class="text-slate-900 dark:text-slate-100 antialiased">
 <div id="boot"><img src="icons/icon-192.png" width="64" height="64" alt="" style="border-radius:16px"><div>임장플러스 불러오는 중…</div></div>
 <div id="root"></div>
-<script>window.IMJANG_VER = "f06189a925"; window.IMJANG_DATA_YM = "2026-11"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
+<script>window.IMJANG_VER = "b6aef37dca"; window.IMJANG_DATA_YM = "2026-11"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
 <script src="vendor/chart.umd.min.js"></script>
-<script src="app.js?v=f06189a925"></script>
+<script src="app.js?v=b6aef37dca"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1" || window.isSecureContext)) {
     var hadController = !!navigator.serviceWorker.controller, reloaded = false;
