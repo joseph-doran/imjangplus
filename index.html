@@ -58,9 +58,10 @@
   .imj-pin.approx { background: #64748b; } .imj-pin.approx::after { border-top-color: #64748b; }
   .imj-pin.sel { background: #d97706; z-index: 3; } .imj-pin.sel::after { border-top-color: #d97706; }
   .imj-me { width: 18px; height: 18px; border-radius: 50%; background: #3b82f6; border: 3px solid #fff; box-shadow: 0 0 0 7px rgba(59,130,246,.25); }
-  /* 임장 안 한 주변 단지(탐색) 핀 — 가벼운 흰 알약 */
-  .imj-cx { display: inline-flex; align-items: center; max-width: 150px; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.96); color: #334155; font-size: 11px; font-weight: 600; line-height: 1.2; box-shadow: 0 1px 4px rgba(0,0,0,.22); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid rgba(62,86,118,.3); cursor: pointer; }
-  .imj-cx:active { background: #eef2f7; }
+  /* 탐색(임장 안 한) 단지 핀 — 네이비 라벨 + 꼬리(임장 핀과 같은 계열, ★만 없음) */
+  .imj-cx { position: relative; display: inline-flex; align-items: center; max-width: 170px; padding: 5px 10px; border-radius: 999px; background: #3E5676; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; box-shadow: 0 2px 7px rgba(0,0,0,.28); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .imj-cx::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #3E5676; border-bottom: 0; }
+  .imj-cx:active { background: #334b6b; }
   #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; font-size: 14px; color: #64748b; }
   .dark #boot { background: #0b1220; color: #94a3b8; }
 </style>
@@ -68,11 +69,11 @@
 <body class="text-slate-900 dark:text-slate-100 antialiased">
 <div id="boot"><img src="icons/icon-192.png" width="64" height="64" alt="" style="border-radius:16px"><div>임장플러스 불러오는 중…</div></div>
 <div id="root"></div>
-<script>window.IMJANG_VER = "28a4c7e41d"; window.IMJANG_DATA_YM = "2026-11"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
+<script>window.IMJANG_VER = "6f4739e7ae"; window.IMJANG_DATA_YM = "2026-11"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
 <script src="vendor/chart.umd.min.js"></script>
-<script src="app.js?v=28a4c7e41d"></script>
+<script src="app.js?v=6f4739e7ae"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1" || window.isSecureContext)) {
     var hadController = !!navigator.serviceWorker.controller, reloaded = false;
