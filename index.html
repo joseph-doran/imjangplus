@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>임장플러스</title>
+<meta name="description" content="현장 임장 기록 + 국토부 실거래 10년 추이">
+<meta name="theme-color" content="#F5F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="임장플러스">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="vendor/tailwind.play.js"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: { extend: {
+      colors: {
+        // 브랜드(파랑) — 첨부 팔레트 기준, 대중적인 네이비-블루
+        brand: { 50: "#eef2f8", 100: "#D0D9E6", 200: "#b4c3d9", 300: "#98ADC8", 400: "#7693b4", 500: "#5A7BA8", 600: "#4a6794", 700: "#3E5676", 800: "#334760", 900: "#28374d", 950: "#18212E" },
+      },
+      boxShadow: {
+        card: "0 1px 2px rgba(16,24,40,.04), 0 10px 26px -16px rgba(16,24,40,.16)",
+        float: "0 10px 30px -10px rgba(62,86,118,.45)",
+        up: "0 -6px 20px -12px rgba(16,24,40,.18)",
+      },
+      borderRadius: { "2xl": "1.1rem", "3xl": "1.5rem" },
+    } },
+  };
+</script>
+<script>
+  // 테마: 저장값 > 시스템
+  (function () {
+    var t = localStorage.getItem("imjang.theme");
+    var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", dark);
+  })();
+</script>
+<style>
+  html, body { height: 100%; }
+  body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; letter-spacing: -0.01em; font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: radial-gradient(120% 60% at 50% 0%, #F5F3EF 0%, #EFECE4 55%, #EAE6DC 100%); }
+  .dark body { background: radial-gradient(120% 55% at 50% 0%, #1b2636 0%, #121a27 48%, #0f1620 100%); }
+  /* 숫자·가격 정렬감 */
+  .tnum { font-variant-numeric: tabular-nums; }
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 12px); }
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  /* 카카오 지도 핀 */
+  .imj-pin { display: flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 999px; background: #3E5676; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.28); white-space: nowrap; position: relative; cursor: pointer; }
+  .imj-pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #3E5676; border-bottom: 0; }
+  .imj-pin .s { color: #fde047; font-size: 12px; }
+  .imj-pin.approx { background: #64748b; } .imj-pin.approx::after { border-top-color: #64748b; }
+  .imj-pin.sel { background: #d97706; z-index: 3; } .imj-pin.sel::after { border-top-color: #d97706; }
+  .imj-me { width: 18px; height: 18px; border-radius: 50%; background: #3b82f6; border: 3px solid #fff; box-shadow: 0 0 0 7px rgba(59,130,246,.25); }
+  #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; font-size: 14px; color: #64748b; }
+  .dark #boot { background: #0b1220; color: #94a3b8; }
+</style>
+</head>
+<body class="text-slate-900 dark:text-slate-100 antialiased">
+<div id="boot"><img src="icons/icon-192.png" width="64" height="64" alt="" style="border-radius:16px"><div>임장플러스 불러오는 중…</div></div>
+<div id="root"></div>
+<script>window.IMJANG_VER = "6df9c16a34"; window.IMJANG_DATA_YM = "2026-11"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="app.js?v=6df9c16a34"></script>
+<script>
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1" || window.isSecureContext)) {
+    var hadController = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.register("sw.js").then(function (reg) { reg.update && reg.update(); }).catch(function (e) { console.warn("SW 등록 실패", e); });
+    // 새 버전 서비스워커가 자리를 잡으면 한 번 새로고침 → 앱을 한 번만 열어도 업데이트 반영 (첫 설치 때는 생략)
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController || reloaded) return;
+      reloaded = true; location.reload();
+    });
+  }
+</script>
+</body>
+</html>
