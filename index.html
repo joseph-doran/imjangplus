@@ -56,6 +56,7 @@
   .imj-pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #3E5676; border-bottom: 0; }
   .imj-pin .s { color: #fde047; font-size: 12px; }
   .imj-pin.approx { background: #64748b; } .imj-pin.approx::after { border-top-color: #64748b; }
+  .imj-pin.pt { background: #0d9488; } .imj-pin.pt::after { border-top-color: #0d9488; }
   .imj-pin.sel { background: #d97706; z-index: 3; } .imj-pin.sel::after { border-top-color: #d97706; }
   .imj-me { width: 18px; height: 18px; border-radius: 50%; background: #3b82f6; border: 3px solid #fff; box-shadow: 0 0 0 7px rgba(59,130,246,.25); }
   /* 탐색(임장 안 한) 단지 핀 — 네이비 이름 알약, 좌표 정중앙에 겹치게 */
@@ -71,13 +72,13 @@
 <body class="text-slate-900 dark:text-slate-100 antialiased">
 <div id="boot"><img src="icons/icon-192.png" width="64" height="64" alt="" style="border-radius:16px"><div>임장플러스 불러오는 중…</div></div>
 <div id="root"></div>
-<script>window.IMJANG_VER = "ced065abf2"; window.IMJANG_DATA_YM = "2026-11"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
+<script>window.IMJANG_VER = "5479b4ea82"; window.IMJANG_DATA_YM = "2026-11"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
 <script>window.SB_URL = "https://hapxllxhfrxtoemumumq.supabase.co"; window.SB_ANON = "sb_publishable_XWk4-ilw9jWo_4AGqsMeAg_CORqNH5J";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
 <script src="vendor/chart.umd.min.js"></script>
-<script src="app.js?v=ced065abf2"></script>
+<script src="app.js?v=5479b4ea82"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1" || window.isSecureContext)) {
     var hadController = !!navigator.serviceWorker.controller, reloaded = false;
