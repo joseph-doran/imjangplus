@@ -1,6 +1,6 @@
 // 임장플러스 Service Worker — 앱 셸 + 국토부 데이터 오프라인 캐시
 // 빌드 시 버전·사전캐시 목록 치환(build.mjs). 버전이 바뀌면 이전 캐시 삭제.
-const VER = "396487809f";
+const VER = "93f4c9992f";
 const CACHE = "imjang-" + VER;
 const PRECACHE = ["./","index.html","app.js","manifest.webmanifest","data/complexes.json","vendor/react.production.min.js","vendor/react-dom.production.min.js","vendor/chart.umd.min.js","vendor/tailwind.play.js","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png"];
 
