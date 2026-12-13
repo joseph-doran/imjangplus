@@ -1,6 +1,6 @@
 // 임장플러스 Service Worker — 앱 셸 + 국토부 데이터 오프라인 캐시
 // 빌드 시 버전·사전캐시 목록 치환(build.mjs). 버전이 바뀌면 이전 캐시 삭제.
-const VER = "af9e9b29b3";
+const VER = "5108b1219b";
 const CACHE = "imjang-" + VER;
 const PRECACHE = ["./","index.html","app.js","manifest.webmanifest","data/complexes.json","vendor/react.production.min.js","vendor/react-dom.production.min.js","vendor/chart.umd.min.js","vendor/tailwind.css","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png"];
 
@@ -13,6 +13,10 @@ self.addEventListener("install", (e) => {
 });
 
 self.addEventListener("activate", (e) => {
+  // 주의: 여기서 지우는 건 '정적 파일 캐시'(Cache Storage의 imjang-* 키)뿐이다.
+  // 사용자 데이터(IndexedDB "imjang": 임장 기록·사진·동선, localStorage 설정)는
+  // 절대 건드리지 않는다 — 그래서 앱을 업데이트해도 기록이 지워지지 않는다.
+  // caches.delete 범위를 imjang- 접두사로 한정하는 이 조건을 넓히지 말 것.
   e.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith("imjang-") && k !== CACHE).map((k) => caches.delete(k))))
