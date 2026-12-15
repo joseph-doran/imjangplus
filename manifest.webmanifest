@@ -1,6 +1,6 @@
 {
-  "name": "임장플러스",
-  "short_name": "임장플러스",
+  "name": "임장더하기",
+  "short_name": "임장더하기",
   "description": "현장 임장 기록 + 국토부 실거래 10년 추이 (오프라인)",
   "lang": "ko",
   "start_url": "./",
