@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>임장더하기</title>
 <meta name="description" content="현장 임장 기록 + 국토부 실거래 10년 추이">
-<meta name="theme-color" content="#F5F3EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F0E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17110B" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://dapi.kakao.com">
 <link rel="dns-prefetch" href="https://t1.daumcdn.net">
 <!-- Tailwind: 정적 사전 컴파일 CSS(build.mjs가 tailwind.config.cjs로 생성). Play CDN 런타임 JIT 제거 -->
-<link rel="stylesheet" href="vendor/tailwind.css?v=b4c1e496fd">
+<link rel="stylesheet" href="vendor/tailwind.css?v=938a276782">
 <script>
   // 테마: 저장값 > 시스템
   (function () {
@@ -33,8 +33,8 @@
   /* Fold 커버 등 초협폭(≤320px): rem 기반 UI를 루트 폰트로 균일 축소 → 커버폭에 맞게 정돈. 바형(390)·내부(820)엔 영향 없음 */
   @media (max-width: 320px) { html { font-size: 14px; } }
   body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; letter-spacing: -0.01em; font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-    background: radial-gradient(120% 60% at 50% 0%, #F5F3EF 0%, #EFECE4 55%, #EAE6DC 100%); }
-  .dark body { background: radial-gradient(120% 55% at 50% 0%, #1b2636 0%, #121a27 48%, #0f1620 100%); }
+    background: radial-gradient(130% 62% at 50% 0%, #FBF8F2 0%, #F4F0E9 52%, #ECE5D8 100%); }
+  .dark body { background: radial-gradient(130% 58% at 50% 0%, #241B14 0%, #1C1510 50%, #140E08 100%); }
   /* 숫자·가격 정렬감 */
   .tnum { font-variant-numeric: tabular-nums; }
   .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 12px); }
@@ -42,40 +42,40 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { scrollbar-width: none; }
   /* 카카오 지도 핀 */
-  .imj-pin { display: flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 999px; background: #3E5676; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.28); white-space: nowrap; position: relative; cursor: pointer; }
-  .imj-pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #3E5676; border-bottom: 0; }
-  .imj-pin .s { color: #fde047; font-size: 12px; }
-  .imj-pin.approx { background: #64748b; } .imj-pin.approx::after { border-top-color: #64748b; }
-  .imj-pin.pt { background: #0d9488; } .imj-pin.pt::after { border-top-color: #0d9488; }
-  .imj-pin.sel { background: #d97706; z-index: 3; } .imj-pin.sel::after { border-top-color: #d97706; }
+  .imj-pin { display: flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 999px; background: #6E5236; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; box-shadow: 0 2px 8px rgba(40,28,18,.3); white-space: nowrap; position: relative; cursor: pointer; }
+  .imj-pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #6E5236; border-bottom: 0; }
+  .imj-pin .s { color: #F6C560; font-size: 12px; }
+  .imj-pin.approx { background: #998A77; } .imj-pin.approx::after { border-top-color: #998A77; }
+  .imj-pin.pt { background: #9A6E3F; } .imj-pin.pt::after { border-top-color: #9A6E3F; }
+  .imj-pin.sel { background: #B58B58; z-index: 3; box-shadow: 0 3px 11px rgba(110,82,54,.5); } .imj-pin.sel::after { border-top-color: #B58B58; }
   .imj-me { width: 18px; height: 18px; border-radius: 50%; background: #3b82f6; border: 3px solid #fff; box-shadow: 0 0 0 7px rgba(59,130,246,.25); }
-  /* 탐색(임장 안 한) 단지 핀 — 네이비 이름 알약, 좌표 정중앙에 겹치게 */
-  .imj-cx { display: inline-flex; align-items: center; max-width: 170px; padding: 5px 10px; border-radius: 999px; background: #3E5676; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; box-shadow: 0 2px 7px rgba(0,0,0,.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-  .imj-cx:active { background: #334b6b; }
-  /* 입주 예정(분양권만, 매매 실거래 없음) — 팔레트 따뜻한 액센트(샌드·브라운)로 구분 */
-  .imj-cx.pre { background: #8F7B5B; }
-  .imj-cx.pre:active { background: #61533D; }
+  /* 탐색(임장 안 한) 단지 핀 — 브라운 이름 알약, 좌표 정중앙에 겹치게 */
+  .imj-cx { display: inline-flex; align-items: center; max-width: 170px; padding: 5px 10px; border-radius: 999px; background: #6E5236; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; box-shadow: 0 2px 7px rgba(40,28,18,.32); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .imj-cx:active { background: #46362A; }
+  /* 입주 예정(분양권만, 매매 실거래 없음) — 따뜻한 샌드·브론즈로 구분 */
+  .imj-cx.pre { background: #A98457; }
+  .imj-cx.pre:active { background: #6E5236; }
   /* 임장 동선 짜기 — 순번 경유점 */
   .imj-rt { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #C0392B; color: #fff; font-size: 13px; font-weight: 800; line-height: 1; border: 2px solid #fff; box-shadow: 0 2px 7px rgba(0,0,0,.35); cursor: pointer; font-variant-numeric: tabular-nums; }
   .imj-rt.cx { background: #B9542B; } /* 단지 경유점(이름표 있음) */
   .imj-rt .nm { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); max-width: 120px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.95); color: #3E2C1C; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 4px rgba(0,0,0,.25); pointer-events: none; }
-  .dark .imj-rt .nm { background: rgba(30,41,59,.95); color: #f1e9df; }
+  .dark .imj-rt .nm { background: rgba(52,42,32,.96); color: #f1e9df; }
   /* 저장된 '계획 경로'(임장 당일 비교용) — 흐린 점선 위 작은 순번 */
   .imj-rtp { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #94a3b8; color: #fff; font-size: 11px; font-weight: 800; line-height: 1; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); font-variant-numeric: tabular-nums; }
-  #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; font-size: 14px; color: #64748b; }
-  .dark #boot { background: #0b1220; color: #94a3b8; }
+  #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; font-size: 14px; color: #87796A; }
+  .dark #boot { background: #17110B; color: #A99C88; }
 </style>
 </head>
 <body class="text-slate-900 dark:text-slate-100 antialiased">
 <div id="boot"><img src="icons/icon-192.png" width="64" height="64" alt="" style="border-radius:16px"><div>임장더하기 불러오는 중…</div></div>
 <div id="root"></div>
-<script>window.IMJANG_VER = "b4c1e496fd"; window.IMJANG_DATA_YM = "2026-12"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
+<script>window.IMJANG_VER = "938a276782"; window.IMJANG_DATA_YM = "2026-12"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
 <script>window.SB_URL = "https://hapxllxhfrxtoemumumq.supabase.co"; window.SB_ANON = "sb_publishable_XWk4-ilw9jWo_4AGqsMeAg_CORqNH5J";</script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script defer src="vendor/react.production.min.js"></script>
 <script defer src="vendor/react-dom.production.min.js"></script>
 <!-- chart.umd.js: 상세 추이 차트에서 처음 필요할 때 지연 로드(app.js loadChart) -->
-<script defer src="app.js?v=b4c1e496fd"></script>
+<script defer src="app.js?v=938a276782"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1" || window.isSecureContext)) {
     var hadController = !!navigator.serviceWorker.controller, reloaded = false;
