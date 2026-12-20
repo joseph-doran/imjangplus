@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://dapi.kakao.com">
 <link rel="dns-prefetch" href="https://t1.daumcdn.net">
 <!-- Tailwind: 정적 사전 컴파일 CSS(build.mjs가 tailwind.config.cjs로 생성). Play CDN 런타임 JIT 제거 -->
-<link rel="stylesheet" href="vendor/tailwind.css?v=16f60855d8">
+<link rel="stylesheet" href="vendor/tailwind.css?v=feb7585419">
 <script>
   // 테마: 저장값 > 시스템
   (function () {
@@ -50,11 +50,14 @@
   .imj-pin.sel { background: #B58B58; z-index: 3; box-shadow: 0 3px 11px rgba(110,82,54,.5); } .imj-pin.sel::after { border-top-color: #B58B58; }
   .imj-me { width: 18px; height: 18px; border-radius: 50%; background: #3b82f6; border: 3px solid #fff; box-shadow: 0 0 0 7px rgba(59,130,246,.25); }
   /* 탐색(임장 안 한) 단지 핀 — 브라운 이름 알약, 좌표 정중앙에 겹치게 */
-  .imj-cx { display: inline-flex; align-items: center; max-width: 170px; padding: 5px 10px; border-radius: 999px; background: #6E5236; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; box-shadow: 0 2px 7px rgba(40,28,18,.32); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .imj-cx { display: inline-flex; align-items: center; max-width: 170px; padding: 5px 10px; border-radius: 999px; background: #6E5236; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; box-shadow: 0 2px 7px rgba(40,28,18,.32); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; border: 1.5px solid transparent; }
   .imj-cx:active { background: #46362A; }
   /* 입주 예정(분양권만, 매매 실거래 없음) — 따뜻한 샌드·브론즈로 구분 */
   .imj-cx.pre { background: #A98457; }
   .imj-cx.pre:active { background: #6E5236; }
+  /* 탐색 핀 가격 색 '점'(중간 줌) — 색/테두리는 인라인(가격 명도)으로 덮임 */
+  .imj-dot { width: 15px; height: 15px; border-radius: 50%; background: #6E5236; border: 1.5px solid #46362A; box-shadow: 0 1px 4px rgba(60,45,20,.35); cursor: pointer; }
+  .imj-dot:active { transform: scale(1.25); }
   /* 임장 동선 짜기 — 순번 경유점 */
   .imj-rt { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #C0392B; color: #fff; font-size: 13px; font-weight: 800; line-height: 1; border: 2px solid #fff; box-shadow: 0 2px 7px rgba(0,0,0,.35); cursor: pointer; font-variant-numeric: tabular-nums; }
   .imj-rt.cx { background: #B9542B; } /* 단지 경유점(이름표 있음) */
@@ -69,13 +72,13 @@
 <body class="text-slate-900 dark:text-slate-100 antialiased">
 <div id="boot"><img src="icons/icon-192.png" width="64" height="64" alt="" style="border-radius:16px"><div>임장더하기 불러오는 중…</div></div>
 <div id="root"></div>
-<script>window.IMJANG_VER = "16f60855d8"; window.IMJANG_DATA_YM = "2026-12"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
+<script>window.IMJANG_VER = "feb7585419"; window.IMJANG_DATA_YM = "2026-12"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
 <script>window.SB_URL = "https://hapxllxhfrxtoemumumq.supabase.co"; window.SB_ANON = "sb_publishable_XWk4-ilw9jWo_4AGqsMeAg_CORqNH5J";</script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script defer src="vendor/react.production.min.js"></script>
 <script defer src="vendor/react-dom.production.min.js"></script>
 <!-- chart.umd.js: 상세 추이 차트에서 처음 필요할 때 지연 로드(app.js loadChart) -->
-<script defer src="app.js?v=16f60855d8"></script>
+<script defer src="app.js?v=feb7585419"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1" || window.isSecureContext)) {
     var hadController = !!navigator.serviceWorker.controller, reloaded = false;
