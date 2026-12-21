@@ -1,0 +1,16 @@
+{
+ "generated": "2026-12",
+ "builtAt": 20261220,
+ "cutoffYmd": 20231220,
+ "months": 36,
+ "totalRead": 4927558,
+ "kept": 639845,
+ "canceledRows": 73551,
+ "droppedCanceled": 113274,
+ "skipRegion": 0,
+ "oldSkip": 4174439,
+ "complexes": 16102,
+ "shardFiles": 73,
+ "shardBytes": 13129986,
+ "latestBytes": 2312274
+}
