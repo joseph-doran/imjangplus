@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://dapi.kakao.com">
 <link rel="dns-prefetch" href="https://t1.daumcdn.net">
 <!-- Tailwind: 정적 사전 컴파일 CSS(build.mjs가 tailwind.config.cjs로 생성). Play CDN 런타임 JIT 제거 -->
-<link rel="stylesheet" href="vendor/tailwind.css?v=08c7a4ffbe">
+<link rel="stylesheet" href="vendor/tailwind.css?v=5b158ce41e">
 <script>
   // 테마: 저장값 > 시스템
   (function () {
@@ -42,12 +42,12 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { scrollbar-width: none; }
   /* 카카오 지도 핀 */
-  .imj-pin { display: flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 999px; background: #6E5236; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; box-shadow: 0 2px 8px rgba(40,28,18,.3); white-space: nowrap; position: relative; cursor: pointer; }
-  .imj-pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #6E5236; border-bottom: 0; }
+  .imj-pin { --pin-bg: #6E5236; display: flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 999px; background: var(--pin-bg); color: #fff; font-size: 13px; font-weight: 700; line-height: 1; box-shadow: 0 2px 8px rgba(40,28,18,.3); white-space: nowrap; position: relative; cursor: pointer; }
+  .imj-pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--pin-bg); border-bottom: 0; }
   .imj-pin .s { color: #F6C560; font-size: 12px; }
-  .imj-pin.approx { background: #998A77; } .imj-pin.approx::after { border-top-color: #998A77; }
-  .imj-pin.pt { background: #9A6E3F; } .imj-pin.pt::after { border-top-color: #9A6E3F; }
-  .imj-pin.sel { background: #B58B58; z-index: 3; box-shadow: 0 3px 11px rgba(110,82,54,.5); } .imj-pin.sel::after { border-top-color: #B58B58; }
+  .imj-pin.approx { --pin-bg: #998A77; }
+  .imj-pin.pt { --pin-bg: #9A6E3F; }
+  .imj-pin.sel { --pin-bg: #B58B58; z-index: 3; box-shadow: 0 3px 11px rgba(110,82,54,.5); }
   .imj-me { width: 18px; height: 18px; border-radius: 50%; background: #3b82f6; border: 3px solid #fff; box-shadow: 0 0 0 7px rgba(59,130,246,.25); }
   /* 탐색(임장 안 한) 단지 핀 — 브라운 이름 알약, 좌표 정중앙에 겹치게 */
   .imj-cx { display: inline-flex; align-items: center; max-width: 170px; padding: 5px 10px; border-radius: 999px; background: #6E5236; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; box-shadow: 0 2px 7px rgba(40,28,18,.32); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; border: 1.5px solid transparent; }
@@ -72,13 +72,13 @@
 <body class="text-slate-900 dark:text-slate-100 antialiased">
 <div id="boot"><img src="icons/icon-192.png" width="64" height="64" alt="" style="border-radius:16px"><div>임장더하기 불러오는 중…</div></div>
 <div id="root"></div>
-<script>window.IMJANG_VER = "08c7a4ffbe"; window.IMJANG_DATA_YM = "2026-12"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
+<script>window.IMJANG_VER = "5b158ce41e"; window.IMJANG_DATA_YM = "2026-12"; window.IMJANG_KAKAO_KEY = "549c0fc0779aedc7bb81bd57e0cd00dc";</script>
 <script>window.SB_URL = "https://hapxllxhfrxtoemumumq.supabase.co"; window.SB_ANON = "sb_publishable_XWk4-ilw9jWo_4AGqsMeAg_CORqNH5J";</script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script defer src="vendor/react.production.min.js"></script>
 <script defer src="vendor/react-dom.production.min.js"></script>
 <!-- chart.umd.js: 상세 추이 차트에서 처음 필요할 때 지연 로드(app.js loadChart) -->
-<script defer src="app.js?v=08c7a4ffbe"></script>
+<script defer src="app.js?v=5b158ce41e"></script>
 <script>
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1" || window.isSecureContext)) {
     var hadController = !!navigator.serviceWorker.controller, reloaded = false;
